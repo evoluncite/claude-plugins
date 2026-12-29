@@ -44,10 +44,13 @@ herramientas actúan con los permisos de la persona; si una no aparece, su rol n
 | Para | Herramienta |
 | --- | --- |
 | Ver quién está en mora, el más atrasado primero | `consultar_cartera_vencida` |
-| Ver saldo, cuotas, pagos, promesas y reestructuraciones de un negocio | `ver_estado_cuenta` |
+| Ver saldo, cuotas, pagos, promesas, reestructuraciones y cuotas permitidas para reestructurar un negocio | `ver_estado_cuenta` |
 | Registrar una llamada, un mensaje o una promesa de pago | `registrar_gestion_cobro` |
 | Programar una tarea de seguimiento de cobro | `programar_recordatorio_cobro` |
 
+- **Antes de proponer una reestructuración**, consulta `ver_estado_cuenta` del negocio y ofrece
+  solo cantidades de `opciones_de_reestructuracion.cuotas_permitidas`: el sistema no registra
+  otras. Si viene vacía, no propongas un plan: explica el `motivo`.
 - Sin permiso de cartera de toda la empresa, la persona solo ve su propia cartera: díselo si
   pregunta por «toda la cartera».
 - `registrar_gestion_cobro` **nunca registra pagos ni cambia montos**. Una promesa de pago es
